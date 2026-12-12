@@ -53,7 +53,7 @@ Ocultar só tira o app das telas da MXQ Home. Ele continua instalado.
 
 Instale o APK novo por cima do antigo.
 
-Se aparecer "app não instalado", a nova versão foi assinada com outra chave. Desinstale a antiga e instale a nova. Os favoritos e o wallpaper serão perdidos. Enquanto o projeto não tiver uma chave fixa, isso acontece em toda atualização. Veja [COMPILAR.md](COMPILAR.md#assinatura).
+Se aparecer "app não instalado", a nova versão foi assinada com outra chave. Desinstale a antiga e instale a nova. Os favoritos e o wallpaper serão perdidos. Isso vale para quem vem da 0.1.0 ou da 0.2.0. Da 0.2.1 em diante, a chave é fixa e as versões novas instalam por cima. Veja [COMPILAR.md](COMPILAR.md#assinatura).
 
 ## Remover
 

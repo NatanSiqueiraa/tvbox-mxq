@@ -40,7 +40,7 @@ O workflow **Testar telas** abre cada tela, com a mesma resolução da MXQ testa
 
 ## Assinatura
 
-O Android só atualiza um app se a versão nova tiver a mesma assinatura. Sem chave configurada, cada compilação na nuvem usa uma chave de teste diferente, e é preciso desinstalar antes de atualizar.
+O Android só atualiza um app se a versão nova tiver a mesma assinatura. Sem chave configurada, cada compilação na nuvem usa uma chave de teste diferente, e é preciso desinstalar antes de atualizar. Por isso, as versões com tag só são publicadas com a chave fixa.
 
 Para ter uma chave fixa, crie uma com o `keytool`, que vem no JDK e no Android Studio:
 
@@ -50,14 +50,14 @@ keytool -genkeypair -v -keystore mxq.jks -alias mxq -keyalg RSA -keysize 4096 -v
 
 Guarde o `mxq.jks` e a senha fora do repositório, com cópia. Sem eles não dá para atualizar o app.
 
-Depois, em **Settings > Secrets and variables > Actions**, crie:
+Depois, em **Settings > Secrets and variables > Actions**, crie os dois primeiros. Os outros só são necessários se o alias não for `mxq` ou se a chave tiver outra senha:
 
 | Segredo | Valor |
 | --- | --- |
 | `MXQ_KEYSTORE_BASE64` | O arquivo `mxq.jks` em base64 |
 | `MXQ_KEYSTORE_PASSWORD` | Senha do arquivo |
-| `MXQ_KEY_ALIAS` | `mxq` |
-| `MXQ_KEY_PASSWORD` | Senha da chave |
+| `MXQ_KEY_ALIAS` | Opcional. Alias da chave |
+| `MXQ_KEY_PASSWORD` | Opcional. Senha da chave |
 
 Para copiar o arquivo em base64:
 

@@ -24,8 +24,8 @@ android {
             if (keystorePath) {
                 storeFile = file(keystorePath)
                 storePassword = System.getenv('MXQ_KEYSTORE_PASSWORD')
-                keyAlias = System.getenv('MXQ_KEY_ALIAS')
-                keyPassword = System.getenv('MXQ_KEY_PASSWORD')
+                keyAlias = System.getenv('MXQ_KEY_ALIAS') ?: 'mxq'
+                keyPassword = System.getenv('MXQ_KEY_PASSWORD') ?: storePassword
             }
         }
     }

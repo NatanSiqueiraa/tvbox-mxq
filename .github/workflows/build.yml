@@ -32,6 +32,13 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/mxq.jks"
           echo "MXQ_KEYSTORE=$RUNNER_TEMP/mxq.jks" >> "$GITHUB_ENV"
 
+      # Uma versão publicada sem a chave fixa obrigaria todo mundo a desinstalar o app antes.
+      - name: Exigir a chave fixa nas versões publicadas
+        if: startsWith(github.ref, 'refs/tags/v') && env.MXQ_KEYSTORE == ''
+        run: |
+          echo "::error::Faltam os segredos de assinatura. Veja docs/COMPILAR.md."
+          exit 1
+
       - name: Compilar
         env:
           MXQ_KEYSTORE_PASSWORD: ${{ secrets.MXQ_KEYSTORE_PASSWORD }}
