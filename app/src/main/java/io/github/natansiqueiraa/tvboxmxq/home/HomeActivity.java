@@ -1,6 +1,5 @@
 package io.github.natansiqueiraa.tvboxmxq.home;
 
-import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -26,11 +25,12 @@ import io.github.natansiqueiraa.tvboxmxq.ui.AppMenu;
 import io.github.natansiqueiraa.tvboxmxq.ui.AppTile;
 import io.github.natansiqueiraa.tvboxmxq.ui.Background;
 import io.github.natansiqueiraa.tvboxmxq.ui.IconLoader;
+import io.github.natansiqueiraa.tvboxmxq.ui.TvActivity;
 import io.github.natansiqueiraa.tvboxmxq.ui.Ui;
 import io.github.natansiqueiraa.tvboxmxq.wallpaper.Wallpapers;
 
 /** Tela inicial: relógio, favoritos e dois botões. */
-public final class HomeActivity extends Activity {
+public final class HomeActivity extends TvActivity {
 
     private Prefs prefs;
     private ViewGroup favoritesRow;

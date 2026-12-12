@@ -36,7 +36,7 @@ O APK sai em `app/build/outputs/apk/release/`.
 
 ## Teste automático
 
-O workflow **Testar telas** abre cada tela em um Android 7.1 virtual e falha se o app fechar sozinho. As capturas ficam no branch [`capturas`](../../../tree/capturas). O emulador não imita os defeitos do firmware da MXQ, então o teste final é sempre na box.
+O workflow **Testar telas** abre cada tela, com a mesma resolução da MXQ testada, em um Android 7.0 virtual e falha se o app fechar sozinho. As capturas ficam no branch [`capturas`](../../../tree/capturas). O emulador não imita os defeitos do firmware da MXQ, então o teste final é sempre na box.
 
 ## Assinatura
 

@@ -1,7 +1,6 @@
 package io.github.natansiqueiraa.tvboxmxq.wallpaper;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -18,10 +17,11 @@ import java.io.File;
 import io.github.natansiqueiraa.tvboxmxq.R;
 import io.github.natansiqueiraa.tvboxmxq.data.Prefs;
 import io.github.natansiqueiraa.tvboxmxq.ui.Background;
+import io.github.natansiqueiraa.tvboxmxq.ui.TvActivity;
 import io.github.natansiqueiraa.tvboxmxq.ui.Ui;
 
 /** Escolha do fundo: primeiro os prontos, depois as fotos encontradas. */
-public final class WallpaperActivity extends Activity {
+public final class WallpaperActivity extends TvActivity {
 
     private static final int THUMB_WIDTH = 320;
     private static final int THUMB_HEIGHT = 180;

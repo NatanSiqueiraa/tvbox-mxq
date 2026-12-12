@@ -78,6 +78,28 @@ Trocar de tela inicial não remove malware.
 
 ## Descobrir o hardware real
 
-Abra **Ajustes > Sobre esta box** e tire uma foto. Compare as duas primeiras linhas: se a box informa Android 11, mas o nível de API indica Android 7.1, o sistema é um 7.1 com o nome trocado.
+Abra **Ajustes > Sobre esta box** e compare:
 
-Em firmwares muito alterados, até a memória informada pode estar errada.
+- **Android:** vale o nível de API. O outro texto pode ter sido trocado pelo vendedor.
+- **RAM:** se os dois valores forem muito diferentes, acredite no do kernel.
+
+## Exemplo: MXQ Pro 4K 5G com Allwinner H3
+
+Dados lidos em uma box real, em dezembro de 2026:
+
+| Item | A box informa | O que parece ser |
+| --- | --- | --- |
+| Android | 11.1 | 7.0 (API 24) |
+| Chip | sun8iw7p1 | Allwinner H3 ou H2+, 4 núcleos de 32 bits |
+| Velocidade | 1,0 GHz | Igual |
+| RAM | 8 GB | Provavelmente 1 GB: havia só 558 MB livres com a box parada |
+| Espaço para apps | 4,1 GB | Igual, com 1,8 GB livre |
+| Tela do Android | 1280 x 720 | Igual. Menus e apps são desenhados em 720p |
+
+O que muda na prática:
+
+- **Um app pesado por vez.** Feche o navegador antes de abrir vídeo.
+- **Espaço é o ponto fraco.** Com 4,1 GB no total, instale só o que usa e guarde arquivos no pendrive.
+- **Vídeo:** pelo [material da Allwinner](https://www.allwinnertech.com/uploads/pdf/201608011519593c.pdf), o H3 decodifica 1080p a 60 quadros em H.264 e H.265. Outros formatos podem cair no processador e travar. Nesse caso, use 720p.
+- **Navegador:** o Chrome 119 foi a [última versão para Android 7](https://groups.google.com/a/chromium.org/g/chromium-dev/c/B9AYI3WAvRo). Ele não recebe mais correções de segurança, então não faça login em contas importantes.
+- **Apps novos podem não instalar.** Muitos já pedem um Android mais recente, mesmo que a box diga ser 11.

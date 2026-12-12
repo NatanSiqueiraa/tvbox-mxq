@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usado pelo workflow "Testar telas": abre cada tela em 1080p, salva uma captura e
+# Usado pelo workflow "Testar telas": abre cada tela em 720p, salva uma captura e
 # falha se o app fechar sozinho em algum momento.
 set -euo pipefail
 
@@ -9,9 +9,11 @@ mkdir -p "$OUT"
 
 adb root
 adb wait-for-device
+# Mesma tela da MXQ com Allwinner H3: 1280x720 com 134 dpi.
+adb shell settings put global hide_error_dialogs 1
 adb shell wm size
-adb shell wm density 320
-adb install -r -g app/build/outputs/apk/release/app-release.apk
+adb shell wm density 134
+sleep 8adb install -r -g app/build/outputs/apk/release/app-release.apk
 adb logcat -c
 
 capture() {

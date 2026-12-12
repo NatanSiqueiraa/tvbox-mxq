@@ -30,9 +30,7 @@ Caminho base: `app/src/main/java/io/github/natansiqueiraa/tvboxmxq/`
 | `wallpaper/` | `WallpaperActivity` é a tela, `ImageFinder` procura as fotos e `Wallpapers` mostra e salva |
 | `guard/` | `HomeGuardService`: modo forte |
 | `data/` | `AppRepository` lista os apps e `Prefs` guarda as escolhas |
-| `ui/` | Peças comuns: cartão, menu do app, ícones, transição e trabalho em segundo plano |
-
-`HomeApplication` fica na raiz e só define o português como idioma das datas.
+| `ui/` | `TvActivity` é a base de todas as telas e corrige o tamanho em 720p, 1080p ou 4K. Também tem as peças comuns: cartão, menu do app, ícones, transição e trabalho em segundo plano |
 
 ## Caminho entre as telas
 

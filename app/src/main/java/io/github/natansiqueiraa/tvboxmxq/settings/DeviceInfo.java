@@ -10,7 +10,9 @@ import android.text.format.Formatter;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -27,6 +29,7 @@ final class DeviceInfo {
         }
     }
 
+    private static final int PAGE_BYTES = 4096;
     private static final String MAX_FREQUENCY = "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq";
 
     private DeviceInfo() {
@@ -47,9 +50,51 @@ final class DeviceInfo {
         return new Space(info.totalMem, info.availMem);
     }
 
+    /**
+     * RAM que o kernel realmente administra, ou 0 se a box não deixar ler. Alguns clones
+     * falsificam o total informado aos apps (ex.: 8 GB em uma box de 1 GB).
+     */
+    static long kernelMemory() {
+        long pages = 0;
+        try (BufferedReader reader = new BufferedReader(new FileReader("/proc/zoneinfo"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length == 2 && parts[0].equals("managed")) {
+                    pages += Long.parseLong(parts[1]);
+                }
+            }
+        } catch (IOException | NumberFormatException e) {
+            pages = 0;
+        }
+        return pages > 0 ? pages * PAGE_BYTES : memoryInUseAndFree();
+    }
+
+    /** Segunda opção: soma o que está livre e o que está em uso, sem olhar o total informado. */
+    private static long memoryInUseAndFree() {
+        List<String> parcels = Arrays.asList("MemFree:", "Buffers:", "Cached:", "AnonPages:",
+                "Slab:", "KernelStack:", "PageTables:");
+        long kilobytes = 0;
+        try (BufferedReader reader = new BufferedReader(new FileReader("/proc/meminfo"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length >= 2 && parcels.contains(parts[0])) {
+                    kilobytes += Long.parseLong(parts[1]);
+                }
+            }
+        } catch (IOException | NumberFormatException e) {
+            return 0;
+        }
+        return kilobytes * 1024;
+    }
+
     /** Junta as pistas do chip. Em clones elas podem discordar, por isso mostramos todas. */
     static String chip() {
         Set<String> clues = new LinkedHashSet<>();
+        if (Build.HARDWARE.startsWith("sun8iw7")) {
+            clues.add("Allwinner H3/H2+");
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             addClue(clues, Build.SOC_MODEL);
         }

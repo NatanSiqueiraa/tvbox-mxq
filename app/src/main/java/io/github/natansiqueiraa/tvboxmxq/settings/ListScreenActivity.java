@@ -1,6 +1,5 @@
 package io.github.natansiqueiraa.tvboxmxq.settings;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,10 +10,11 @@ import android.widget.TextView;
 import java.util.List;
 
 import io.github.natansiqueiraa.tvboxmxq.R;
+import io.github.natansiqueiraa.tvboxmxq.ui.TvActivity;
 import io.github.natansiqueiraa.tvboxmxq.ui.Ui;
 
 /** Base das telas em lista: cada uma só informa o título e as linhas. */
-abstract class ListScreenActivity extends Activity {
+abstract class ListScreenActivity extends TvActivity {
 
     static final class Row {
         final String title;

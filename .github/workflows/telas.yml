@@ -1,4 +1,4 @@
-# Abre o app em um Android 7.1 virtual, confere se nenhuma tela fecha sozinha e
+# Abre o app em um Android 7.0 virtual, confere se nenhuma tela fecha sozinha e
 # guarda as capturas no branch "capturas".
 name: Testar telas
 
@@ -41,12 +41,12 @@ jobs:
 
       - uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 25
+          api-level: 24
           target: google_apis
           arch: x86
           ram-size: 1024M
           disable-animations: true
-          emulator-options: -no-window -skin 1920x1080 -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -skin 1280x720 -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: timeout 600 bash ferramentas/capturar-telas.sh
 
       - name: Guardar capturas

@@ -35,7 +35,8 @@ public final class IconLoader {
             return;
         }
         Context context = view.getContext().getApplicationContext();
-        Background.run(() -> render(context, app), icon -> {
+        int size = Math.round(SIZE_DP * view.getResources().getDisplayMetrics().density);
+        Background.run(() -> render(context, app, size), icon -> {
             if (icon == null) {
                 return;
             }
@@ -51,10 +52,9 @@ public final class IconLoader {
         CACHE.evictAll();
     }
 
-    private static Bitmap render(Context context, App app) {
+    private static Bitmap render(Context context, App app, int size) {
         try {
             Drawable drawable = context.getPackageManager().getActivityIcon(app.component);
-            int size = Math.round(SIZE_DP * context.getResources().getDisplayMetrics().density);
             Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
             drawable.setBounds(0, 0, size, size);
             drawable.draw(new Canvas(bitmap));

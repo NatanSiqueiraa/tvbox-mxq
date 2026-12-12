@@ -1,6 +1,5 @@
 package io.github.natansiqueiraa.tvboxmxq.apps;
 
-import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -21,10 +20,11 @@ import io.github.natansiqueiraa.tvboxmxq.data.Prefs;
 import io.github.natansiqueiraa.tvboxmxq.ui.AppMenu;
 import io.github.natansiqueiraa.tvboxmxq.ui.AppTile;
 import io.github.natansiqueiraa.tvboxmxq.ui.Background;
+import io.github.natansiqueiraa.tvboxmxq.ui.TvActivity;
 import io.github.natansiqueiraa.tvboxmxq.ui.Ui;
 
 /** Grade com todos os apps. Os ocultos só aparecem quando a pessoa pede. */
-public final class AllAppsActivity extends Activity {
+public final class AllAppsActivity extends TvActivity {
 
     private static final float HIDDEN_ALPHA = 0.45f;
 

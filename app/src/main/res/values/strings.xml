@@ -53,7 +53,7 @@
     <string name="opt_apps">3. Apps que você não usa</string>
     <string name="opt_apps_desc">Desinstale ou desative. O que for de sistema e não deixar, use Ocultar em Todos os apps.</string>
     <string name="opt_display">4. Resolução da tela</string>
-    <string name="opt_display_desc">Prefira 1080p a 60 Hz. O 4K pesa muito nesse tipo de box.</string>
+    <string name="opt_display_desc">Prefira 1080p a 60 Hz. No YouTube, se travar, fixe o vídeo em 720p.</string>
     <string name="opt_wifi">5. Rede</string>
     <string name="opt_wifi_desc">Use cabo de rede ou, se a box enxergar, o Wi-Fi de 5 GHz.</string>
     <string name="opt_animation">6. Animações do sistema</string>
@@ -71,8 +71,10 @@
     <string name="dev_chip">Chip</string>
     <string name="dev_cpu">Processador</string>
     <string name="dev_cpu_value">%1$d núcleos, até %2$s, %3$s</string>
-    <string name="dev_ram">Memória RAM</string>
+    <string name="dev_ram">RAM informada pela box</string>
     <string name="dev_ram_value">%1$s no total, %2$s livres agora</string>
+    <string name="dev_ram_kernel">RAM pelo kernel</string>
+    <string name="dev_ram_kernel_value">cerca de %1$s</string>
     <string name="dev_storage">Armazenamento de apps</string>
     <string name="dev_storage_value">%1$s no total, %2$s livres</string>
     <string name="dev_screen">Tela usada pelo Android</string>

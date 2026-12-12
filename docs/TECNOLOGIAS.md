@@ -24,7 +24,7 @@
 | GitHub Actions | Nuvem, grátis em repositório público | Compila e testa sem instalar nada no PC |
 | Git para Windows | 2.56.1 | Envia o código ao GitHub |
 
-O teste automático abre o app em um Android 7.1 virtual com 1 GB de RAM. Usa o [android-emulator-runner](https://github.com/ReactiveCircus/android-emulator-runner).
+O teste automático abre o app em um Android 7.0 virtual com 1 GB de RAM e tela de 720p. Usa o [android-emulator-runner](https://github.com/ReactiveCircus/android-emulator-runner).
 
 ## Permissões
 

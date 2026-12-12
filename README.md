@@ -4,7 +4,7 @@ Tela inicial leve para TV box MXQ Pro 4K 5G e parecidas, com um guia para deixar
 
 Feita em Java, só com o que já vem no Android: sem bibliotecas, sem propaganda e sem acesso à internet.
 
-> **Estado:** versão 0.1, em teste. Ainda não foi validada em uma MXQ de verdade.
+> **Estado:** em teste. Já abriu em uma MXQ Pro 4K 5G real, com chip Allwinner H3 e Android 7.0.
 
 ## O que ela faz
 

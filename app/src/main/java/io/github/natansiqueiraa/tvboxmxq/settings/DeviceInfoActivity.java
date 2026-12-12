@@ -3,6 +3,7 @@ package io.github.natansiqueiraa.tvboxmxq.settings;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.util.DisplayMetrics;
+import android.view.WindowManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,12 +41,17 @@ public final class DeviceInfoActivity extends ListScreenActivity {
         DeviceInfo.Space ram = DeviceInfo.memory(this);
         add(rows, R.string.dev_ram, getString(R.string.dev_ram_value,
                 DeviceInfo.size(this, ram.total), DeviceInfo.size(this, ram.free)));
+        long kernelRam = DeviceInfo.kernelMemory();
+        add(rows, R.string.dev_ram_kernel, kernelRam == 0 ? null
+                : getString(R.string.dev_ram_kernel_value, DeviceInfo.size(this, kernelRam)));
         DeviceInfo.Space storage = DeviceInfo.storage();
         add(rows, R.string.dev_storage, getString(R.string.dev_storage_value,
                 DeviceInfo.size(this, storage.total), DeviceInfo.size(this, storage.free)));
 
         DisplayMetrics screen = new DisplayMetrics();
-        getWindowManager().getDefaultDisplay().getRealMetrics(screen);
+        // Pelo contexto do app, que mostra a densidade original da box e não a corrigida.
+        ((WindowManager) getApplicationContext().getSystemService(WINDOW_SERVICE))
+                .getDefaultDisplay().getRealMetrics(screen);
         add(rows, R.string.dev_screen, screen.widthPixels + " x " + screen.heightPixels
                 + ", " + screen.densityDpi + " dpi");
         add(rows, R.string.dev_kernel, System.getProperty("os.version"));
