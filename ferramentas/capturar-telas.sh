@@ -10,7 +10,7 @@ mkdir -p "$OUT"
 adb root
 adb wait-for-device
 adb shell wm size
-adb shell wm density
+adb shell wm density 320
 adb install -r -g app/build/outputs/apk/release/app-release.apk
 adb logcat -c
 
@@ -20,7 +20,8 @@ capture() {
 }
 
 open_screen() {
-  adb shell am start -W -n "$PKG/$PKG.$1"
+  # Sem "-W": ele pode esperar para sempre quando a tela já estava aberta.
+  adb shell am start -n "$PKG/$PKG.$1"
   capture "$2"
 }
 
