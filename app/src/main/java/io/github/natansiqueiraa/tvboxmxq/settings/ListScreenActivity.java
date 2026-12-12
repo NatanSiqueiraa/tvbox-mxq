@@ -33,6 +33,11 @@ abstract class ListScreenActivity extends Activity {
 
     abstract int titleText();
 
+    /** Layout de cada linha. Precisa ter row_title e row_description. */
+    int rowLayout() {
+        return R.layout.item_row;
+    }
+
     /** Chamado toda vez que a tela aparece, para os textos refletirem o estado atual. */
     abstract List<Row> rows();
 
@@ -43,12 +48,12 @@ abstract class ListScreenActivity extends Activity {
         Ui.fadeIn(findViewById(R.id.content));
         ((TextView) findViewById(R.id.title)).setText(titleText());
 
-        adapter = new ArrayAdapter<Row>(this, R.layout.item_row) {
+        adapter = new ArrayAdapter<Row>(this, rowLayout()) {
             @Override
             public View getView(int position, View recycled, ViewGroup parent) {
                 View view = recycled;
                 if (view == null) {
-                    view = getLayoutInflater().inflate(R.layout.item_row, parent, false);
+                    view = getLayoutInflater().inflate(rowLayout(), parent, false);
                     Ui.highlightOnHover(view);
                 }
                 Row row = getItem(position);

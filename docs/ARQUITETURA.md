@@ -32,6 +32,8 @@ Caminho base: `app/src/main/java/io/github/natansiqueiraa/tvboxmxq/`
 | `data/` | `AppRepository` lista os apps e `Prefs` guarda as escolhas |
 | `ui/` | Peças comuns: cartão, menu do app, ícones, transição e trabalho em segundo plano |
 
+`HomeApplication` fica na raiz e só define o português como idioma das datas.
+
 ## Caminho entre as telas
 
 ```mermaid

@@ -9,9 +9,8 @@ mkdir -p "$OUT"
 
 adb root
 adb wait-for-device
-adb shell wm size 1920x1080
-adb shell wm density 320
-adb shell settings put system accelerometer_rotation 0
+adb shell wm size
+adb shell wm density
 adb install -r -g app/build/outputs/apk/release/app-release.apk
 adb logcat -c
 
@@ -40,6 +39,12 @@ open_screen settings.DeviceInfoActivity 5-sobre-esta-box
 # A captura da home serve de foto para testar o wallpaper próprio.
 adb push "$OUT/1-home.png" /sdcard/Pictures/minha-foto.png
 open_screen wallpaper.WallpaperActivity 6-wallpaper
+# A foto é o sexto item: segunda linha, segunda coluna.
+adb shell input keyevent KEYCODE_DPAD_DOWN
+adb shell input keyevent KEYCODE_DPAD_RIGHT
+adb shell input keyevent KEYCODE_ENTER
+sleep 5
+open_screen home.HomeActivity 6-wallpaper-aplicado
 
 # Modo forte: com ele ligado, abrir o launcher de fábrica deve trazer a MXQ Home de volta.
 FACTORY=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tr -d '\r' | tail -n 1 || true)

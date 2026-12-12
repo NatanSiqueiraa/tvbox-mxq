@@ -18,6 +18,11 @@ public final class DeviceInfoActivity extends ListScreenActivity {
     }
 
     @Override
+    int rowLayout() {
+        return R.layout.item_row_compact;
+    }
+
+    @Override
     List<Row> rows() {
         List<Row> rows = new ArrayList<>();
         add(rows, R.string.dev_android, "Android " + Build.VERSION.RELEASE);

@@ -12,6 +12,7 @@
         android:required="false" />
 
     <application
+        android:name=".HomeApplication"
         android:allowBackup="false"
         android:banner="@drawable/banner"
         android:icon="@drawable/ic_launcher"
