@@ -16,7 +16,8 @@ adb wait-for-device
 adb shell settings put global hide_error_dialogs 1
 adb shell wm size
 adb shell wm density 134
-sleep 8adb install -r -g app/build/outputs/apk/release/app-release.apk
+sleep 8
+adb install -r -g app/build/outputs/apk/release/app-release.apk
 adb logcat -c || true
 
 capture() {
