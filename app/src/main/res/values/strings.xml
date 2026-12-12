@@ -74,11 +74,13 @@
     <string name="dev_model">Modelo</string>
     <string name="dev_chip">Chip</string>
     <string name="dev_cpu">Processador</string>
-    <string name="dev_cpu_value">%1$d núcleos, até %2$s, %3$s</string>
+    <string name="dev_cpu_value">%1$d núcleos, %2$s, %3$s</string>
+    <string name="dev_cpu_speed">até %1$s</string>
+    <string name="dev_cpu_speed_unknown">velocidade não informada</string>
     <string name="dev_ram">RAM informada pela box</string>
     <string name="dev_ram_value">%1$s no total, %2$s livres agora</string>
-    <string name="dev_ram_kernel">RAM pelo kernel</string>
-    <string name="dev_ram_kernel_value">cerca de %1$s</string>
+    <string name="dev_ram_estimated">RAM estimada pelo app</string>
+    <string name="dev_ram_estimated_value">pelo menos %1$s</string>
     <string name="dev_storage">Armazenamento de apps</string>
     <string name="dev_storage_value">%1$s no total, %2$s livres</string>
     <string name="dev_screen">Tela usada pelo Android</string>

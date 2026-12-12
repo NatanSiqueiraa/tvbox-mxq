@@ -4,12 +4,12 @@
     android:layout_height="wrap_content"
     android:background="@drawable/row_bg"
     android:gravity="center_vertical"
-    android:minHeight="34dp"
+    android:minHeight="32dp"
     android:orientation="horizontal"
     android:paddingLeft="20dp"
-    android:paddingTop="5dp"
+    android:paddingTop="3dp"
     android:paddingRight="20dp"
-    android:paddingBottom="5dp">
+    android:paddingBottom="3dp">
 
     <TextView
         android:id="@+id/row_title"
@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="2"
         android:textColor="@color/text_dim"
-        android:textSize="16sp" />
+        android:textSize="15sp" />
 
     <TextView
         android:id="@+id/row_description"
@@ -25,5 +25,5 @@
         android:layout_height="wrap_content"
         android:layout_weight="3"
         android:textColor="@color/text"
-        android:textSize="16sp" />
+        android:textSize="15sp" />
 </LinearLayout>

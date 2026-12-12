@@ -51,10 +51,10 @@ final class DeviceInfo {
     }
 
     /**
-     * RAM que o kernel realmente administra, ou 0 se a box não deixar ler. Alguns clones
-     * falsificam o total informado aos apps (ex.: 8 GB em uma box de 1 GB).
+     * Estimativa mínima da RAM, ou 0 se a box não deixar ler. Alguns clones falsificam o total
+     * informado aos apps (ex.: 8 GB em uma box de 1 GB).
      */
-    static long kernelMemory() {
+    static long estimatedMemory() {
         long pages = 0;
         try (BufferedReader reader = new BufferedReader(new FileReader("/proc/zoneinfo"))) {
             String line;

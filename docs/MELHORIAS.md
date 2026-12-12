@@ -83,7 +83,7 @@ Trocar de tela inicial não remove malware.
 Abra **Ajustes > Sobre esta box** e compare:
 
 - **Android:** vale o nível de API. O outro texto pode ter sido trocado pelo vendedor.
-- **RAM:** se os dois valores forem muito diferentes, acredite no do kernel.
+- **RAM:** a estimativa do app soma a memória livre e a que está em uso. Ela fica um pouco abaixo do real: cerca de 730 MB indicam 1 GB. Se a box informa 8 GB e a estimativa não chega perto, o valor é falso.
 
 ## Exemplo: MXQ Pro 4K 5G com Allwinner H3
 

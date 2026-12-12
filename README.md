@@ -6,6 +6,14 @@ Feita em Java, só com o que já vem no Android: sem bibliotecas, sem propaganda
 
 > **Estado:** em teste. Já abriu em uma MXQ Pro 4K 5G real, com chip Allwinner H3 e Android 7.0.
 
+![Tela inicial com relógio, data e favoritos](docs/imagens/home.png)
+
+| Todos os apps | Wallpaper |
+| --- | --- |
+| ![Grade de apps](docs/imagens/todos-os-apps.png) | ![Escolha do fundo](docs/imagens/wallpaper.png) |
+
+Imagens do teste automático, em um Android 7.0 virtual.
+
 ## O que ela faz
 
 - **Home limpa:** relógio, data e os seus apps favoritos.

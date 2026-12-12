@@ -35,15 +35,16 @@ public final class DeviceInfoActivity extends ListScreenActivity {
         String frequency = DeviceInfo.maxFrequency();
         add(rows, R.string.dev_cpu, getString(R.string.dev_cpu_value,
                 Runtime.getRuntime().availableProcessors(),
-                frequency == null ? getString(R.string.unknown) : frequency,
+                frequency == null ? getString(R.string.dev_cpu_speed_unknown)
+                        : getString(R.string.dev_cpu_speed, frequency),
                 DeviceInfo.architecture()));
 
         DeviceInfo.Space ram = DeviceInfo.memory(this);
         add(rows, R.string.dev_ram, getString(R.string.dev_ram_value,
                 DeviceInfo.size(this, ram.total), DeviceInfo.size(this, ram.free)));
-        long kernelRam = DeviceInfo.kernelMemory();
-        add(rows, R.string.dev_ram_kernel, kernelRam == 0 ? null
-                : getString(R.string.dev_ram_kernel_value, DeviceInfo.size(this, kernelRam)));
+        long estimatedRam = DeviceInfo.estimatedMemory();
+        add(rows, R.string.dev_ram_estimated, estimatedRam == 0 ? null
+                : getString(R.string.dev_ram_estimated_value, DeviceInfo.size(this, estimatedRam)));
         DeviceInfo.Space storage = DeviceInfo.storage();
         add(rows, R.string.dev_storage, getString(R.string.dev_storage_value,
                 DeviceInfo.size(this, storage.total), DeviceInfo.size(this, storage.free)));
