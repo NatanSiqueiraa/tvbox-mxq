@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.natansiqueiraa.tvboxmxq.R;
+import io.github.natansiqueiraa.tvboxmxq.data.ProcessLimit;
 import io.github.natansiqueiraa.tvboxmxq.ui.Ui;
 
 /**
@@ -24,7 +25,7 @@ public final class OptimizeActivity extends ListScreenActivity {
     List<Row> rows() {
         DeviceInfo.Space storage = DeviceInfo.storage();
         List<Row> rows = new ArrayList<>();
-        rows.add(row(R.string.opt_process, R.string.opt_process_desc,
+        rows.add(row(R.string.opt_process, processLimitText(),
                 Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
         rows.add(new Row(getString(R.string.opt_storage),
                 getString(R.string.opt_storage_desc,
@@ -38,6 +39,13 @@ public final class OptimizeActivity extends ListScreenActivity {
         rows.add(row(R.string.opt_date, R.string.opt_date_desc, Settings.ACTION_DATE_SETTINGS));
         rows.add(new Row(getString(R.string.opt_restart), getString(R.string.opt_restart_desc), null));
         return rows;
+    }
+
+    private static int processLimitText() {
+        if (ProcessLimit.isRestricted()) {
+            return R.string.opt_process_restricted;
+        }
+        return ProcessLimit.isStandard() ? R.string.opt_process_ok : R.string.opt_process_desc;
     }
 
     private Row row(int title, int description, String settingsScreen) {

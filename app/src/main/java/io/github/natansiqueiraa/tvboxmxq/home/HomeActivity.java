@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,6 +21,7 @@ import io.github.natansiqueiraa.tvboxmxq.apps.AllAppsActivity;
 import io.github.natansiqueiraa.tvboxmxq.data.App;
 import io.github.natansiqueiraa.tvboxmxq.data.AppRepository;
 import io.github.natansiqueiraa.tvboxmxq.data.Prefs;
+import io.github.natansiqueiraa.tvboxmxq.data.ProcessLimit;
 import io.github.natansiqueiraa.tvboxmxq.settings.SettingsActivity;
 import io.github.natansiqueiraa.tvboxmxq.ui.AppMenu;
 import io.github.natansiqueiraa.tvboxmxq.ui.AppTile;
@@ -35,6 +37,7 @@ public final class HomeActivity extends TvActivity {
     private Prefs prefs;
     private ViewGroup favoritesRow;
     private View emptyHint;
+    private View processLimitButton;
     private ImageView wallpaperView;
 
     private String shownWallpaper;
@@ -59,6 +62,13 @@ public final class HomeActivity extends TvActivity {
         findViewById(R.id.button_all_apps).setOnClickListener(v -> Ui.open(this, AllAppsActivity.class));
         findViewById(R.id.button_settings).setOnClickListener(v -> Ui.open(this, SettingsActivity.class));
 
+        processLimitButton = findViewById(R.id.button_process_limit);
+        processLimitButton.setOnClickListener(v -> {
+            Ui.toast(this, R.string.fix_process_limit_help);
+            Ui.openFirst(this, new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS),
+                    new Intent(Settings.ACTION_SETTINGS));
+        });
+
         IntentFilter filter = new IntentFilter();
         filter.addAction(Intent.ACTION_PACKAGE_ADDED);
         filter.addAction(Intent.ACTION_PACKAGE_REMOVED);
@@ -73,6 +83,7 @@ public final class HomeActivity extends TvActivity {
     protected void onResume() {
         super.onResume();
         Ui.fadeIn(findViewById(R.id.content));
+        processLimitButton.setVisibility(ProcessLimit.isRestricted() ? View.VISIBLE : View.GONE);
         String wallpaper = prefs.getWallpaper();
         if (!wallpaper.equals(shownWallpaper)) {
             shownWallpaper = wallpaper;

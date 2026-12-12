@@ -6,6 +6,8 @@
     <string name="date_pattern" translatable="false">EEEE, d \'de\' MMMM</string>
     <string name="all_apps">Todos os apps</string>
     <string name="settings">Ajustes</string>
+    <string name="fix_process_limit">Corrigir lentidão</string>
+    <string name="fix_process_limit_help">Desça até Limite de processos em 2º plano e escolha Limite padrão</string>
     <string name="favorites_empty">Nenhum favorito ainda. Abra Todos os apps e segure OK (ou o clique do mouse) sobre um app.</string>
 
     <!-- Todos os apps -->
@@ -48,6 +50,8 @@
     <!-- Melhorar a box -->
     <string name="opt_process">1. Limite de processos em 2º plano</string>
     <string name="opt_process_desc">Nas opções do desenvolvedor, deixe em Limite padrão. Com zero processos, cada app recarrega do início.</string>
+    <string name="opt_process_ok">Certo: está em Limite padrão.</string>
+    <string name="opt_process_restricted">A box limitou os apps em 2º plano. Abra aqui, desça até Limite de processos em 2º plano e escolha Limite padrão.</string>
     <string name="opt_storage">2. Espaço livre</string>
     <string name="opt_storage_desc">Agora há %1$s livres de %2$s. Deixe pelo menos 1 GB livre.</string>
     <string name="opt_apps">3. Apps que você não usa</string>
@@ -60,8 +64,8 @@
     <string name="opt_animation_desc">Nas opções do desenvolvedor, deixe as três escalas em 0,5x ou desativadas.</string>
     <string name="opt_date">7. Data e hora</string>
     <string name="opt_date_desc">Hora errada faz YouTube e navegador falharem. Deixe no automático.</string>
-    <string name="opt_restart">8. Reinicie uma vez por semana</string>
-    <string name="opt_restart_desc">Tire da tomada por 10 segundos e deixe a box em lugar ventilado.</string>
+    <string name="opt_restart">8. Calor e reinício</string>
+    <string name="opt_restart_desc">Deixe a box ventilada. Se ficar lenta, reinicie e depois confira o item 1.</string>
 
     <!-- Sobre esta box -->
     <string name="dev_android">Android informado pela box</string>

@@ -60,6 +60,14 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/button_process_limit"
+                style="@style/TopButton"
+                android:layout_marginRight="12dp"
+                android:text="@string/fix_process_limit"
+                android:textColor="@color/accent"
+                android:visibility="gone" />
+
+            <TextView
                 android:id="@+id/button_all_apps"
                 style="@style/TopButton"
                 android:text="@string/all_apps" />

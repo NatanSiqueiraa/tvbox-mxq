@@ -12,6 +12,8 @@ Faça um de cada vez e use a box um pouco antes do próximo. Assim dá para sabe
 
 Parece bom deixar em zero, mas costuma piorar: o Android fecha cada app ao sair e precisa carregar tudo de novo na volta.
 
+**Em algumas boxes, o valor volta a zero a cada reinício.** Aconteceu na MXQ com Allwinner H3. O Android não deixa um app comum mudar esse ajuste, então é preciso refazer à mão. Quando isso acontece, a MXQ Home mostra o botão **Corrigir lentidão** no alto da tela, que some depois do ajuste. Para repetir menos, deixe a box em espera em vez de tirar da tomada.
+
 Se as opções do desenvolvedor não aparecem, abra **Configurações > Sobre** e clique 7 vezes em **Número da versão**.
 
 ### 2. Espaço livre
@@ -54,7 +56,7 @@ Deixe no automático. Com a hora errada, o YouTube e muitos sites recusam a cone
 
 ### 8. Calor e reinício
 
-Deixe espaço em volta da box e não coloque nada em cima. Quente, o chip reduz a própria velocidade. Reinicie uma vez por semana, tirando da tomada por 10 segundos.
+Deixe espaço em volta da box e não coloque nada em cima. Quente, o chip reduz a própria velocidade. Reinicie quando ela ficar lenta, tirando da tomada por 10 segundos, e depois confira o item 1.
 
 ## Segurança
 

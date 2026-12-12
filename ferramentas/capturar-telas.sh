@@ -6,6 +6,9 @@ set -euo pipefail
 PKG=io.github.natansiqueiraa.tvboxmxq
 OUT=capturas
 mkdir -p "$OUT"
+# O registro vai junto com as capturas, para dar para ver onde parou.
+exec > >(tee "$OUT/execucao.txt") 2>&1
+set -x
 
 adb root
 adb wait-for-device
@@ -14,7 +17,7 @@ adb shell settings put global hide_error_dialogs 1
 adb shell wm size
 adb shell wm density 134
 sleep 8adb install -r -g app/build/outputs/apk/release/app-release.apk
-adb logcat -c
+adb logcat -c || true
 
 capture() {
   sleep 4
@@ -60,6 +63,12 @@ sleep 1
 adb shell monkey -p com.android.launcher3 -c android.intent.category.HOME 1 || true
 capture 7-modo-forte
 adb shell dumpsys activity activities | grep -m1 -E 'mFocusedActivity|mResumedActivity' | tee "$OUT/modo-forte.txt"
+
+# Limite de processos zerado, como a MXQ faz ao ligar. O código 51 vale para o Android 7.0.
+adb shell service call activity 51 i32 0
+adb shell am force-stop "$PKG"
+open_screen home.HomeActivity 8-home-limite-zerado
+open_screen settings.OptimizeActivity 8-melhorar-limite-zerado
 
 adb shell dumpsys meminfo "$PKG" > "$OUT/memoria.txt"
 adb logcat -d > "$OUT/logcat.txt"
