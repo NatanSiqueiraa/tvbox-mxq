@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,6 +35,9 @@ import io.github.natansiqueiraa.tvboxmxq.wallpaper.Wallpapers;
 /** Tela inicial: relógio, favoritos e dois botões. */
 public final class HomeActivity extends TvActivity {
 
+    /** Ano mínimo aceitável. Sem bateria de relógio, a box liga em 1970 até achar a internet. */
+    private static final int FIRST_VALID_YEAR = 2025;
+
     private Prefs prefs;
     private ViewGroup favoritesRow;
     private View emptyHint;
@@ -47,6 +51,13 @@ public final class HomeActivity extends TvActivity {
         @Override
         public void onReceive(Context context, Intent intent) {
             reload();
+        }
+    };
+
+    private final BroadcastReceiver timeChanged = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            showClock();
         }
     };
 
@@ -75,6 +86,7 @@ public final class HomeActivity extends TvActivity {
         filter.addAction(Intent.ACTION_PACKAGE_CHANGED);
         filter.addDataScheme("package");
         registerReceiver(packagesChanged, filter);
+        registerReceiver(timeChanged, new IntentFilter(Intent.ACTION_TIME_CHANGED));
 
         reload();
     }
@@ -84,6 +96,7 @@ public final class HomeActivity extends TvActivity {
         super.onResume();
         Ui.fadeIn(findViewById(R.id.content));
         processLimitButton.setVisibility(ProcessLimit.isRestricted() ? View.VISIBLE : View.GONE);
+        showClock();
         String wallpaper = prefs.getWallpaper();
         if (!wallpaper.equals(shownWallpaper)) {
             shownWallpaper = wallpaper;
@@ -97,6 +110,7 @@ public final class HomeActivity extends TvActivity {
     @Override
     protected void onDestroy() {
         unregisterReceiver(packagesChanged);
+        unregisterReceiver(timeChanged);
         super.onDestroy();
     }
 
@@ -118,6 +132,14 @@ public final class HomeActivity extends TvActivity {
     @Override
     public void onBackPressed() {
         focusFirstFavorite();
+    }
+
+    /** Troca uma hora claramente errada por um aviso, até o Android acertar o relógio. */
+    private void showClock() {
+        boolean valid = Calendar.getInstance().get(Calendar.YEAR) >= FIRST_VALID_YEAR;
+        findViewById(R.id.clock).setVisibility(valid ? View.VISIBLE : View.GONE);
+        findViewById(R.id.date).setVisibility(valid ? View.VISIBLE : View.GONE);
+        findViewById(R.id.clock_pending).setVisibility(valid ? View.GONE : View.VISIBLE);
     }
 
     private void reload() {

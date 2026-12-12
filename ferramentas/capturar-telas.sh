@@ -71,6 +71,13 @@ adb shell am force-stop "$PKG"
 open_screen home.HomeActivity 8-home-limite-zerado
 open_screen settings.OptimizeActivity 8-melhorar-limite-zerado
 
+# Relógio em 1970, como a MXQ liga. Depois ele volta sozinho, sem reabrir a tela.
+adb shell settings put global auto_time 0
+adb shell date -u 010100021970
+open_screen home.HomeActivity 9-home-sem-hora
+adb shell date -u "$(date -u +%m%d%H%M%Y.%S)"
+capture 9-home-hora-certa
+
 adb shell dumpsys meminfo "$PKG" > "$OUT/memoria.txt"
 adb logcat -d > "$OUT/logcat.txt"
 if grep -A 12 'FATAL EXCEPTION' "$OUT/logcat.txt" | grep "$PKG"; then

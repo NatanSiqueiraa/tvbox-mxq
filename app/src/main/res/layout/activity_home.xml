@@ -39,6 +39,7 @@
                 android:orientation="vertical">
 
                 <TextClock
+                    android:id="@+id/clock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-thin"
@@ -49,6 +50,7 @@
                     android:textSize="76sp" />
 
                 <TextClock
+                    android:id="@+id/date"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="4dp"
@@ -57,6 +59,16 @@
                     android:format24Hour="@string/date_pattern"
                     android:textColor="@color/text"
                     android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/clock_pending"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/clock_pending"
+                    android:textColor="@color/text"
+                    android:textSize="18sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <TextView

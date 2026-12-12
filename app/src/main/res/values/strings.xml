@@ -4,6 +4,7 @@
 
     <!-- Home -->
     <string name="date_pattern" translatable="false">EEEE, d \'de\' MMMM</string>
+    <string name="clock_pending">Esperando a internet para acertar a hora</string>
     <string name="all_apps">Todos os apps</string>
     <string name="settings">Ajustes</string>
     <string name="fix_process_limit">Corrigir lentidão</string>
@@ -63,7 +64,7 @@
     <string name="opt_animation">6. Animações do sistema</string>
     <string name="opt_animation_desc">Nas opções do desenvolvedor, deixe as três escalas em 0,5x ou desativadas.</string>
     <string name="opt_date">7. Data e hora</string>
-    <string name="opt_date_desc">Hora errada faz YouTube e navegador falharem. Deixe no automático.</string>
+    <string name="opt_date_desc">Deixe no automático. Ao ligar, espere a hora aparecer antes de abrir o YouTube.</string>
     <string name="opt_restart">8. Calor e reinício</string>
     <string name="opt_restart_desc">Deixe a box ventilada. Se ficar lenta, reinicie e depois confira o item 1.</string>
 

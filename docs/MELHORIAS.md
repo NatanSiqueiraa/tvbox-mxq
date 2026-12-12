@@ -52,7 +52,11 @@ Em **Opções do desenvolvedor**, deixe as três escalas de animação em **0,5x
 
 ### 7. Data e hora
 
-Deixe no automático. Com a hora errada, o YouTube e muitos sites recusam a conexão.
+Deixe no automático, em **Configurações > Data e hora**, com o fuso horário certo.
+
+Se a box ligar marcando **31 de dezembro** ou **1º de janeiro**, ela perdeu a hora ao ficar sem energia. É a data zero do Android, de 1970. Isso aconteceu na MXQ com Allwinner H3, e a hora certa voltou depois.
+
+Enquanto a hora está errada, o YouTube e muitos sites podem recusar a conexão. Nesse tempo, a MXQ Home mostra **Esperando a internet para acertar a hora** no lugar do relógio. Se o aviso não sumir em alguns minutos, confira a rede e o ajuste automático.
 
 ### 8. Calor e reinício
 
@@ -83,7 +87,7 @@ Trocar de tela inicial não remove malware.
 Abra **Ajustes > Sobre esta box** e compare:
 
 - **Android:** vale o nível de API. O outro texto pode ter sido trocado pelo vendedor.
-- **RAM:** a estimativa do app soma a memória livre e a que está em uso. Ela fica um pouco abaixo do real: cerca de 730 MB indicam 1 GB. Se a box informa 8 GB e a estimativa não chega perto, o valor é falso.
+- **RAM:** a estimativa do app soma a memória livre e a que está em uso. Ela pode ficar um pouco abaixo do real: de 700 MB a 1 GB indicam 1 GB. Se a box informa 8 GB e a estimativa não chega perto, o valor é falso.
 
 ## Exemplo: MXQ Pro 4K 5G com Allwinner H3
 
@@ -94,7 +98,7 @@ Dados lidos em uma box real, em dezembro de 2026:
 | Android | 11.1 | 7.0 (API 24) |
 | Chip | sun8iw7p1 | Allwinner H3 ou H2+, 4 núcleos de 32 bits |
 | Velocidade | 1,0 GHz | Igual |
-| RAM | 8 GB | Provavelmente 1 GB: havia só 558 MB livres com a box parada |
+| RAM | 8 GB | 1 GB: o app estimou 0,98 GB |
 | Espaço para apps | 4,1 GB | Igual, com 1,8 GB livre |
 | Tela do Android | 1280 x 720 | Igual. Menus e apps são desenhados em 720p |
 
