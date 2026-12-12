@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{44a2ac7 u0 io.github.natansiqueiraa.tvboxmxq/.home.HomeActivity t4}

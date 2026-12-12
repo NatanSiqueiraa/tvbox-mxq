@@ -1,0 +1,48 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 105696 Realtime: 105696
+
+** MEMINFO in pid 4551 [io.github.natansiqueiraa.tvboxmxq] **
+                   Pss  Private  Private  SwapPss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap    11953    11816        0        0    23040    21768     1271
+  Dalvik Heap     3535     3336        0        0     5978     3587     2391
+ Dalvik Other      272      240        0        0                           
+        Stack      204      204        0        0                           
+       Ashmem        2        0        0        0                           
+    Other dev        4        0        4        0                           
+     .so mmap     2551      120     1092        0                           
+    .apk mmap    22082        0    20468        0                           
+    .ttf mmap      320        0      320        0                           
+    .dex mmap       60        4       56        0                           
+    .oat mmap     2977        0      840        0                           
+    .art mmap     1633      688      104        0                           
+   Other mmap      306        4      188        0                           
+      Unknown      210      192        0        0                           
+        TOTAL    46109    16604    23072        0    29018    25355     3662
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:     4128
+         Native Heap:    11816
+                Code:    22900
+               Stack:      204
+            Graphics:        0
+       Private Other:      628
+              System:     6433
+ 
+               TOTAL:    46109       TOTAL SWAP PSS:        0
+ 
+ Objects
+               Views:       54         ViewRootImpl:        2
+         AppContexts:        7           Activities:        2
+              Assets:        2        AssetManagers:        3
+       Local Binders:       15        Proxy Binders:       15
+       Parcel memory:        4         Parcel count:       16
+    Death Recipients:        0      OpenSSL Sockets:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 

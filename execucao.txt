@@ -1,0 +1,129 @@
++ adb root
++ adb wait-for-device
++ adb shell settings put global hide_error_dialogs 1
++ adb shell wm size
+Physical size: 1280x720
++ adb shell wm density 134
++ sleep 8
++ adb install -r -g app/build/outputs/apk/release/app-release.apk
+Performing Streamed Install
+Success
++ adb logcat -c
++ open_screen home.HomeActivity 1-home
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.home.HomeActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.home.HomeActivity }
++ capture 1-home
++ sleep 4
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_DPAD_RIGHT
++ capture 1-home-foco
++ sleep 4
++ adb exec-out screencap -p
++ open_screen apps.AllAppsActivity 2-todos-os-apps
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.apps.AllAppsActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.apps.AllAppsActivity }
++ capture 2-todos-os-apps
++ sleep 4
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_DPAD_RIGHT
++ adb shell input keyevent KEYCODE_MENU
++ capture 2-menu-do-app
++ sleep 4
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_BACK
++ open_screen settings.SettingsActivity 3-ajustes
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.settings.SettingsActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.settings.SettingsActivity }
++ capture 3-ajustes
++ sleep 4
++ adb exec-out screencap -p
++ open_screen settings.OptimizeActivity 4-melhorar-a-box
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.settings.OptimizeActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.settings.OptimizeActivity }
++ capture 4-melhorar-a-box
++ sleep 4
++ adb exec-out screencap -p
++ open_screen settings.DeviceInfoActivity 5-sobre-esta-box
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.settings.DeviceInfoActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.settings.DeviceInfoActivity }
++ capture 5-sobre-esta-box
++ sleep 4
++ adb exec-out screencap -p
++ adb push capturas/1-home.png /sdcard/Pictures/minha-foto.png
+capturas/1-home.png: 1 file pushed, 0 skipped. 1634.2 MB/s (470378 bytes in 0.000s)
++ open_screen wallpaper.WallpaperActivity 6-wallpaper
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.wallpaper.WallpaperActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.wallpaper.WallpaperActivity }
++ capture 6-wallpaper
++ sleep 4
++ adb exec-out screencap -p
++ adb shell input keyevent KEYCODE_DPAD_DOWN
++ adb shell input keyevent KEYCODE_DPAD_RIGHT
++ adb shell input keyevent KEYCODE_ENTER
++ sleep 5
++ open_screen home.HomeActivity 6-wallpaper-aplicado
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.home.HomeActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.home.HomeActivity }
+Warning: Activity not started, its current task has been brought to the front
++ capture 6-wallpaper-aplicado
++ sleep 4
++ adb exec-out screencap -p
+++ adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+++ tr -d '\r'
+++ tail -n 1
++ FACTORY=android/com.android.internal.app.ResolverActivity
++ echo 'Tela inicial atual: android/com.android.internal.app.ResolverActivity'
+Tela inicial atual: android/com.android.internal.app.ResolverActivity
++ adb shell settings put secure enabled_accessibility_services io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.guard.HomeGuardService
++ adb shell settings put secure accessibility_enabled 1
++ sleep 4
++ adb shell monkey -p com.google.android.apps.nexuslauncher -c android.intent.category.HOME 1
+** No activities found to run, monkey aborted.
++ true
++ sleep 1
++ adb shell monkey -p com.android.launcher3 -c android.intent.category.HOME 1
+Events injected: 1
+## Network stats: elapsed time=91ms (0ms mobile, 0ms wifi, 91ms not connected)
++ capture 7-modo-forte
++ sleep 4
++ adb exec-out screencap -p
++ adb shell dumpsys activity activities
++ grep -m1 -E 'mFocusedActivity|mResumedActivity'
++ tee capturas/modo-forte.txt
+    mResumedActivity: ActivityRecord{44a2ac7 u0 io.github.natansiqueiraa.tvboxmxq/.home.HomeActivity t4}
++ adb shell service call activity 51 i32 0
+Result: Parcel(00000000    '....')
++ adb shell am force-stop io.github.natansiqueiraa.tvboxmxq
++ open_screen home.HomeActivity 8-home-limite-zerado
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.home.HomeActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.home.HomeActivity }
++ capture 8-home-limite-zerado
++ sleep 4
++ adb exec-out screencap -p
++ open_screen settings.OptimizeActivity 8-melhorar-limite-zerado
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.settings.OptimizeActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.settings.OptimizeActivity }
++ capture 8-melhorar-limite-zerado
++ sleep 4
++ adb exec-out screencap -p
++ adb shell settings put global auto_time 0
++ adb shell date -u 010100021970
+Thu Jan  1 00:02:00 UTC 1970
++ open_screen home.HomeActivity 9-home-sem-hora
++ adb shell am start -n io.github.natansiqueiraa.tvboxmxq/io.github.natansiqueiraa.tvboxmxq.home.HomeActivity
+Starting: Intent { cmp=io.github.natansiqueiraa.tvboxmxq/.home.HomeActivity }
+Warning: Activity not started, its current task has been brought to the front
++ capture 9-home-sem-hora
++ sleep 4
++ adb exec-out screencap -p
+++ date -u +%m%d%H%M%Y.%S
++ adb shell date -u 121215232026.24
+Sat Dec 12 15:23:24 UTC 2026
++ capture 9-home-hora-certa
++ sleep 4
++ adb exec-out screencap -p
++ adb shell dumpsys meminfo io.github.natansiqueiraa.tvboxmxq
++ adb logcat -d
++ grep -A 12 'FATAL EXCEPTION' capturas/logcat.txt
++ grep io.github.natansiqueiraa.tvboxmxq
++ grep -q io.github.natansiqueiraa.tvboxmxq capturas/modo-forte.txt
