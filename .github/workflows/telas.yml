@@ -1,0 +1,61 @@
+# Abre o app em um Android 7.1 virtual, confere se nenhuma tela fecha sozinha e
+# guarda as capturas no branch "capturas".
+name: Testar telas
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/telas.yml", "ferramentas/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telas
+  cancel-in-progress: true
+
+jobs:
+  telas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Compilar
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Liberar aceleração do emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 25
+          target: google_apis
+          arch: x86
+          ram-size: 1024M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ferramentas/capturar-telas.sh
+
+      - name: Guardar capturas
+        if: always()
+        run: |
+          cd capturas
+          git init -q -b capturas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Capturas de ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" capturas

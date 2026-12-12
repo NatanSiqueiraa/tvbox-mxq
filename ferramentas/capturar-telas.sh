@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Usado pelo workflow "Testar telas": abre cada tela em 1080p, salva uma captura e
+# falha se o app fechar sozinho em algum momento.
+set -euo pipefail
+
+PKG=io.github.natansiqueiraa.tvboxmxq
+OUT=capturas
+mkdir -p "$OUT"
+
+adb root
+adb wait-for-device
+adb shell wm size 1920x1080
+adb shell wm density 320
+adb shell settings put system accelerometer_rotation 0
+adb install -r -g app/build/outputs/apk/release/app-release.apk
+adb logcat -c
+
+capture() {
+  sleep 4
+  adb exec-out screencap -p > "$OUT/$1.png"
+}
+
+open_screen() {
+  adb shell am start -W -n "$PKG/$PKG.$1"
+  capture "$2"
+}
+
+open_screen home.HomeActivity 1-home
+adb shell input keyevent KEYCODE_DPAD_RIGHT
+capture 1-home-foco
+open_screen apps.AllAppsActivity 2-todos-os-apps
+adb shell input keyevent KEYCODE_DPAD_RIGHT
+adb shell input keyevent KEYCODE_MENU
+capture 2-menu-do-app
+adb shell input keyevent KEYCODE_BACK
+open_screen settings.SettingsActivity 3-ajustes
+open_screen settings.OptimizeActivity 4-melhorar-a-box
+open_screen settings.DeviceInfoActivity 5-sobre-esta-box
+
+# A captura da home serve de foto para testar o wallpaper próprio.
+adb push "$OUT/1-home.png" /sdcard/Pictures/minha-foto.png
+open_screen wallpaper.WallpaperActivity 6-wallpaper
+
+# Modo forte: com ele ligado, abrir o launcher de fábrica deve trazer a MXQ Home de volta.
+FACTORY=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tr -d '\r' | tail -n 1 || true)
+echo "Tela inicial atual: $FACTORY"
+adb shell settings put secure enabled_accessibility_services "$PKG/$PKG.guard.HomeGuardService"
+adb shell settings put secure accessibility_enabled 1
+sleep 4
+adb shell monkey -p com.google.android.apps.nexuslauncher -c android.intent.category.HOME 1 || true
+sleep 1
+adb shell monkey -p com.android.launcher3 -c android.intent.category.HOME 1 || true
+capture 7-modo-forte
+adb shell dumpsys activity activities | grep -m1 -E 'mFocusedActivity|mResumedActivity' | tee "$OUT/modo-forte.txt"
+
+adb shell dumpsys meminfo "$PKG" > "$OUT/memoria.txt"
+adb logcat -d > "$OUT/logcat.txt"
+if grep -A 12 'FATAL EXCEPTION' "$OUT/logcat.txt" | grep "$PKG"; then
+  echo "O app fechou sozinho. Veja logcat.txt no branch capturas."
+  exit 1
+fi
+grep -q "$PKG" "$OUT/modo-forte.txt" || { echo "O modo forte não trouxe a home de volta."; exit 1; }

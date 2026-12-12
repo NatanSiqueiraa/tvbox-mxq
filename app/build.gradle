@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// A chave de assinatura vem de variáveis de ambiente (segredos do GitHub).
+// Sem elas, o APK sai assinado com uma chave de teste. Veja docs/COMPILAR.md.
+def keystorePath = System.getenv('MXQ_KEYSTORE')
+
+android {
+    namespace = 'io.github.natansiqueiraa.tvboxmxq'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'io.github.natansiqueiraa.tvboxmxq'
+        minSdk = 19
+        // 28 de propósito: permite ler imagens do pendrive do mesmo jeito em todas as versões.
+        targetSdk = 28
+        versionCode = 1
+        versionName = '0.1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv('MXQ_KEYSTORE_PASSWORD')
+                keyAlias = System.getenv('MXQ_KEY_ALIAS')
+                keyPassword = System.getenv('MXQ_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig = keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    lint {
+        // Regra da Play Store. Este app é instalado por pendrive.
+        disable += 'ExpiredTargetSdkVersion'
+    }
+}
+
+// Sem bloco "dependencies": o app usa somente o que já vem no Android.

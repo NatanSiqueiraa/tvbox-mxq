@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MXQ Home</string>
+
+    <!-- Home -->
+    <string name="date_pattern" translatable="false">EEEE, d \'de\' MMMM</string>
+    <string name="all_apps">Todos os apps</string>
+    <string name="settings">Ajustes</string>
+    <string name="favorites_empty">Nenhum favorito ainda. Abra Todos os apps e segure OK (ou o clique do mouse) sobre um app.</string>
+
+    <!-- Todos os apps -->
+    <string name="show_hidden">Mostrar ocultos (%1$d)</string>
+    <string name="hide_hidden">Esconder ocultos</string>
+    <string name="apps_hint">Segure OK ou o clique do mouse para ver as opções do app</string>
+
+    <!-- Menu do app -->
+    <string name="menu_open">Abrir</string>
+    <string name="menu_add_favorite">Adicionar aos favoritos</string>
+    <string name="menu_remove_favorite">Remover dos favoritos</string>
+    <string name="menu_move_left">Mover para a esquerda</string>
+    <string name="menu_move_right">Mover para a direita</string>
+    <string name="menu_hide">Ocultar</string>
+    <string name="menu_unhide">Voltar a mostrar</string>
+    <string name="menu_app_info">Informações, parar ou desinstalar</string>
+
+    <!-- Ajustes -->
+    <string name="set_wallpaper">Wallpaper</string>
+    <string name="set_wallpaper_desc">Escolha um fundo pronto ou uma foto do pendrive</string>
+    <string name="set_default_home">Definir como tela inicial</string>
+    <string name="set_default_home_on">Pronto: a MXQ Home é a tela inicial</string>
+    <string name="set_default_home_off">Escolha MXQ Home na lista que vai abrir</string>
+    <string name="set_guard">Modo forte</string>
+    <string name="set_guard_on">Ligado: a MXQ Home abre sempre que o launcher de fábrica aparecer</string>
+    <string name="set_guard_off">Desligado. Use só se a box insistir em abrir o launcher de fábrica</string>
+    <string name="set_optimize">Melhorar a box</string>
+    <string name="set_optimize_desc">Ajustes recomendados, com atalho para cada tela</string>
+    <string name="set_device">Sobre esta box</string>
+    <string name="set_device_desc">Mostra o hardware e o Android que a box informa</string>
+    <string name="set_android">Configurações do Android</string>
+    <string name="set_android_desc">Wi-Fi, som, data e o restante do sistema</string>
+
+    <string name="guard_label">MXQ Home (modo forte)</string>
+    <string name="guard_description">Abre a MXQ Home quando o launcher de fábrica da box aparece. Recebe apenas o nome do app que abriu. Não lê o conteúdo da tela, não guarda nada e não usa a internet.</string>
+    <string name="guard_dialog">A MXQ Home vai abrir a tela de Acessibilidade. Procure MXQ Home (modo forte) e ative.\n\nO Android mostra um aviso padrão para esse tipo de recurso. Aqui ele recebe só o nome do app que abriu, e não lê o conteúdo da tela.\n\nSe você usa o app de teste TV Início, desative o modo forte dele antes, senão ele vai cobrir esta tela.</string>
+    <string name="continue_button">Continuar</string>
+    <string name="cancel">Cancelar</string>
+
+    <!-- Melhorar a box -->
+    <string name="opt_process">1. Limite de processos em 2º plano</string>
+    <string name="opt_process_desc">Nas opções do desenvolvedor, deixe em Limite padrão. Com zero processos, cada app recarrega do início.</string>
+    <string name="opt_storage">2. Espaço livre</string>
+    <string name="opt_storage_desc">Agora há %1$s livres de %2$s. Deixe pelo menos 1 GB livre.</string>
+    <string name="opt_apps">3. Apps que você não usa</string>
+    <string name="opt_apps_desc">Desinstale ou desative. O que for de sistema e não deixar, use Ocultar em Todos os apps.</string>
+    <string name="opt_display">4. Resolução da tela</string>
+    <string name="opt_display_desc">Prefira 1080p a 60 Hz. O 4K pesa muito nesse tipo de box.</string>
+    <string name="opt_wifi">5. Rede</string>
+    <string name="opt_wifi_desc">Use cabo de rede ou, se a box enxergar, o Wi-Fi de 5 GHz.</string>
+    <string name="opt_animation">6. Animações do sistema</string>
+    <string name="opt_animation_desc">Nas opções do desenvolvedor, deixe as três escalas em 0,5x ou desativadas.</string>
+    <string name="opt_date">7. Data e hora</string>
+    <string name="opt_date_desc">Hora errada faz YouTube e navegador falharem. Deixe no automático.</string>
+    <string name="opt_restart">8. Reinicie uma vez por semana</string>
+    <string name="opt_restart_desc">Tire da tomada por 10 segundos e deixe a box em lugar ventilado.</string>
+
+    <!-- Sobre esta box -->
+    <string name="dev_android">Android informado pela box</string>
+    <string name="dev_api">Android pelo nível de API</string>
+    <string name="dev_api_value">Android %1$s (API %2$d)</string>
+    <string name="dev_model">Modelo</string>
+    <string name="dev_chip">Chip</string>
+    <string name="dev_cpu">Processador</string>
+    <string name="dev_cpu_value">%1$d núcleos, até %2$s, %3$s</string>
+    <string name="dev_ram">Memória RAM</string>
+    <string name="dev_ram_value">%1$s no total, %2$s livres agora</string>
+    <string name="dev_storage">Armazenamento de apps</string>
+    <string name="dev_storage_value">%1$s no total, %2$s livres</string>
+    <string name="dev_screen">Tela usada pelo Android</string>
+    <string name="dev_kernel">Kernel</string>
+    <string name="dev_app">Versão da MXQ Home</string>
+    <string name="unknown">não informado</string>
+
+    <!-- Wallpaper -->
+    <string name="wall_night">Noite</string>
+    <string name="wall_forest">Floresta</string>
+    <string name="wall_sunset">Entardecer</string>
+    <string name="wall_sea">Mar</string>
+    <string name="wall_graphite">Grafite</string>
+    <string name="wall_hint">Para usar uma foto sua, conecte um pendrive com imagens JPG ou PNG</string>
+    <string name="wall_searching">Procurando imagens…</string>
+    <string name="wall_found">Imagens encontradas: %1$d</string>
+    <string name="wall_saved">Wallpaper trocado</string>
+    <string name="wall_failed">Não consegui abrir essa imagem</string>
+
+    <!-- Avisos -->
+    <string name="open_failed">Esta box não tem essa opção ou não deixou abrir</string>
+</resources>

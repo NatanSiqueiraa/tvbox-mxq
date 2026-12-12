@@ -1,0 +1,15 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# APKs saem pela aba Releases, não pelo código
+*.apk
+*.aab
+
+# Nunca publicar chaves de assinatura
+*.jks
+*.keystore
+*.p12
